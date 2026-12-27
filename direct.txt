@@ -1,0 +1,4 @@
+# Напрямую
+geoip:private
+geosite:category-ru
+geoip:ru

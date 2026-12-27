@@ -1,0 +1,8 @@
+*.private.json
+*enrollment*
+*admin.vault*
+*workflow-secret*
+*.pem
+*.der
+*.key
+.settings-*.tmp

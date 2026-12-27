@@ -1,0 +1,29 @@
+{
+  "channel": "vovavpn",
+  "activeRoutingId": "default",
+  "routingProfiles": [
+    {
+      "id": "default",
+      "name": "Основной",
+      "enabled": true,
+      "sectionsOrder": [
+        "direct",
+        "proxy",
+        "block"
+      ],
+      "finalRule": "direct",
+      "useFakeDns": false,
+      "dns": {
+        "remoteDnsType": "DoH",
+        "remoteDnsUrl": "https://cloudflare-dns.com/dns-query",
+        "remoteDnsIp": "1.1.1.1",
+        "domesticDnsType": "DoH",
+        "domesticDnsUrl": "https://dns.google/dns-query",
+        "domesticDnsIp": "8.8.8.8"
+      },
+      "proxyFile": "proxy.txt",
+      "directFile": "direct.txt",
+      "blockFile": "block.txt"
+    }
+  ]
+}

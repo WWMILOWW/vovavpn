@@ -1,0 +1,14 @@
+{
+  "activeSourceId": "primary",
+  "sources": [
+    {
+      "id": "primary",
+      "name": "Основная подписка",
+      "enabled": true,
+      "filter": "",
+      "userAgent": "",
+      "autoUpdate": true,
+      "updateInterval": 1440
+    }
+  ]
+}

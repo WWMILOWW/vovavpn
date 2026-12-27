@@ -1,0 +1,5 @@
+# Каждая строка — правило. JSON-строка позволяет объединять теги и назначать сервер.
+geosite:ru-blocked
+geoip:ru-blocked
+{"content": "geosite:openai\ngeosite:anthropic\ngeosite:youtube\ngeosite:google\ngeosite:discord\ngeosite:twitter\ngeosite:instagram\ngeosite:facebook\ngeosite:spotify\ngeosite:twitch\ngeosite:reddit"}
+{"content": "geoip:cloudflare\ngeoip:cloudfront\ngeoip:facebook\ngeoip:fastly\ngeoip:google\ngeoip:netflix\ngeoip:telegram\ngeoip:twitter\ngeoip:ddos-guard\ngeoip:yandex"}

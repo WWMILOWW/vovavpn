@@ -1,0 +1,42 @@
+name: Publish VovaVPN settings
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**.txt'
+      - 'routing.json'
+      - 'settings.json'
+      - 'sources.json'
+      - 'sources.encrypted.json'
+      - 'publish.py'
+      - '.github/workflows/publish.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: vovavpn-config-main
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout and publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VOVA_SIGNING_PKCS8_B64: ${{ secrets.VOVA_SIGNING_PKCS8_B64 }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          auth=$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)
+          git init repo
+          cd repo
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git -c http.extraheader="AUTHORIZATION: basic ${auth}" fetch --depth=1 origin main
+          git checkout -b main FETCH_HEAD
+          python3 publish.py
+          git config user.name 'VovaVPN settings'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- settings.vova.json
+          git commit -m 'Publish signed settings'
+          git -c http.extraheader="AUTHORIZATION: basic ${auth}" push origin main
